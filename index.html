@@ -3,53 +3,84 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>新青安房貸試算器</title>
+<title>新青安 3.0 試算器｜台灣房屋東湖店・朱晟華</title>
 <style>
-  * { margin:0; padding:0; box-sizing:border-box; }
-  body { font-family:"Microsoft JhengHei","PingFang TC",sans-serif; background:#FFF8EF; color:#3A2614; padding:16px; max-width:560px; margin:0 auto; }
-  h1 { font-size:1.25rem; color:#C65808; margin-bottom:2px; }
-  .sub { font-size:.75rem; color:#786050; margin-bottom:14px; }
-  .card { background:#fff; border-radius:12px; padding:14px 16px; margin-bottom:12px; box-shadow:0 1px 4px rgba(120,88,60,.12); }
-  .card h2 { font-size:.9rem; color:#C65808; margin-bottom:10px; border-left:4px solid #EE7800; padding-left:8px; }
-  .row { display:flex; align-items:center; justify-content:space-between; margin-bottom:8px; gap:8px; }
-  .row label { font-size:.85rem; flex:1; }
-  .row input, .row select { width:110px; padding:6px 8px; font-size:1rem; border:1px solid #E0C8A8; border-radius:8px; text-align:right; background:#FFFDF8; }
-  .row input:focus { outline:2px solid #EE7800; }
-  .unit { font-size:.75rem; color:#786050; width:28px; }
-  table { width:100%; border-collapse:collapse; font-size:.85rem; }
-  th, td { padding:7px 6px; text-align:right; border-bottom:1px solid #F0E4D4; }
-  th:first-child, td:first-child { text-align:left; }
-  th { color:#786050; font-weight:normal; font-size:.75rem; }
-  .big { font-size:1.3rem; font-weight:bold; color:#C65808; }
-  .hl td { background:#FFF3E0; font-weight:bold; }
-  .warn { background:#FDECEC; color:#B4232A; border-radius:8px; padding:8px 10px; font-size:.8rem; margin-top:8px; display:none; }
-  .note { font-size:.7rem; color:#988670; line-height:1.5; margin-top:10px; }
-  .split { display:flex; gap:8px; }
-  .split > div { flex:1; background:#FFF3E0; border-radius:8px; padding:8px; text-align:center; }
-  .split .t { font-size:.7rem; color:#786050; }
-  .split .v { font-size:1.05rem; font-weight:bold; }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif;
+       background:#FFF8EF;color:#3A2614;padding:14px;max-width:680px;margin:0 auto;line-height:1.5;}
+  h1{font-size:1.3rem;color:#C65808;}
+  .sub{font-size:.75rem;color:#786050;margin:2px 0 14px;}
+  .card{background:#fff;border-radius:12px;padding:14px 16px;margin-bottom:12px;
+        box-shadow:0 1px 4px rgba(120,88,60,.12);}
+  .card h2{font-size:.9rem;color:#C65808;margin-bottom:10px;border-left:4px solid #EE7800;padding-left:8px;}
+  .row{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;gap:8px;}
+  .row label{font-size:.85rem;flex:1;}
+  .row input,.row select{width:132px;padding:6px 8px;font-size:1rem;border:1px solid #E0C8A8;
+        border-radius:8px;text-align:right;background:#FFFDF8;font-family:inherit;}
+  .row input:focus,.row select:focus{outline:2px solid #EE7800;}
+  .unit{font-size:.75rem;color:#786050;width:26px;}
+  .warn{background:#FDECEC;color:#B4232A;border-radius:8px;padding:8px 10px;font-size:.8rem;margin-top:8px;display:none;}
+  .ok{background:#EAF6EE;color:#1F6B3D;}
+  .split{display:flex;gap:8px;flex-wrap:wrap;}
+  .split>div{flex:1;min-width:120px;background:#FFF3E0;border-radius:8px;padding:8px;text-align:center;}
+  .split .t{font-size:.7rem;color:#786050;}
+  .split .v{font-size:1.05rem;font-weight:bold;}
+  table{width:100%;border-collapse:collapse;font-size:.85rem;}
+  th,td{padding:7px 5px;text-align:right;border-bottom:1px solid #F0E4D4;}
+  th:first-child,td:first-child{text-align:left;}
+  th{color:#786050;font-weight:normal;font-size:.72rem;}
+  .hl td{background:#FFF3E0;font-weight:bold;}
+  .cliffrow td{background:#FFE8D6;font-weight:bold;color:#C65808;}
+  .big{font-size:1.15rem;font-weight:bold;color:#C65808;}
+  .note{font-size:.7rem;color:#988670;line-height:1.55;margin-top:10px;}
+  svg{width:100%;height:auto;display:block;}
+  .lg{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:6px;font-size:.72rem;color:#5A4634;}
+  .lg i{display:inline-block;width:20px;height:0;border-top:3px solid #E8620E;vertical-align:middle;margin-right:4px;}
+  .lg i.b{border-top:2.4px dashed #3C7FB1;} .lg i.c{border-top:3px solid #2E9E5B;}
+  .kpis{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;}
+  .kpi{flex:1;min-width:100px;border:1px solid #F0E0CC;border-radius:8px;padding:8px;text-align:center;}
+  .kpi .t{font-size:.68rem;color:#786050;} .kpi .v{font-size:1.1rem;font-weight:900;color:#2E9E5B;}
+  .kpi.o .v{color:#C65808;}
+  .foot{font-size:.68rem;color:#988670;text-align:center;margin:16px 0 6px;line-height:1.6;}
 </style>
 </head>
 <body>
-<h1>🏠 新青安3.0 房貸試算器</h1>
-<div class="sub">輸入即時更新｜台灣房屋東湖店・朱晟華</div>
+
+<h1>🏠 新青安 3.0 試算器</h1>
+<div class="sub">輸入即時更新　｜　台灣房屋東湖特許加盟店・朱晟華　0978-029-671</div>
 
 <div class="card">
   <h2>輸入條件</h2>
-  <div class="row"><label>售價／成交價</label><input type="number" id="price" value="1500"><span class="unit">萬</span></div>
-  <div class="row"><label>貸款成數</label><input type="number" id="ltv" value="75" step="2.5"><span class="unit">%</span></div>
+  <div class="row"><label>售價／成交價</label><input type="number" id="price" value="1800"><span class="unit">萬</span></div>
+  <div class="row"><label>貸款成數</label><input type="number" id="ltv" value="80" step="2.5"><span class="unit">%</span></div>
   <div class="row"><label>貸款年限</label><input type="number" id="years" value="30"><span class="unit">年</span></div>
+  <div class="row"><label>🔴 寬限期（只繳息）</label>
+    <select id="grace">
+      <option value="0" selected>不用寬限期</option>
+      <option value="1">1 年</option><option value="2">2 年</option><option value="3">3 年</option>
+      <option value="4">4 年</option><option value="5">5 年（上限）</option>
+    </select><span class="unit"></span></div>
   <div class="row"><label>青安額度上限</label>
     <select id="qaCap">
-      <option value="1000" selected>1,000萬（一般）</option>
-      <option value="1200">1,200萬（新婚2年內）</option>
-      <option value="1500">1,500萬（有未成年子女）</option>
+      <option value="1000" selected>1,000 萬（一般）</option>
+      <option value="1200">1,200 萬（新婚2年內）</option>
+      <option value="1500">1,500 萬（有未成年子女）</option>
     </select><span class="unit"></span></div>
   <div class="row"><label>青安前3年利率</label><input type="number" id="qaRate" value="1.775" step="0.005"><span class="unit">%</span></div>
   <div class="row"><label>一般房貸利率</label><input type="number" id="bankRate" value="2.65" step="0.01"><span class="unit">%</span></div>
-  <div class="row"><label>借款人年齡（選填）</label><input type="number" id="age" placeholder="—"><span class="unit">歲</span></div>
-  <div class="warn" id="ageWarn"></div>
-  <div class="warn" id="priceWarn"></div>
+</div>
+
+<div class="card">
+  <h2>資格三關（送件前必查）</h2>
+  <div class="row"><label>借款人年齡</label><input type="number" id="age" placeholder="—"><span class="unit">歲</span></div>
+  <div class="row"><label>本人年所得</label><input type="number" id="income" placeholder="—"><span class="unit">萬</span></div>
+  <div class="row"><label>房屋所在地</label>
+    <select id="area">
+      <option value="3500">台北市（上限 3,500 萬）</option>
+      <option value="2500" selected>新北市／新竹（2,500 萬）</option>
+      <option value="2000">其他縣市（2,000 萬）</option>
+    </select><span class="unit"></span></div>
+  <div class="warn" id="chk"></div>
 </div>
 
 <div class="card">
@@ -65,96 +96,165 @@
 </div>
 
 <div class="card">
-  <h2>每月還款（本息平均攤還）</h2>
+  <h2>月付走勢 ＋ 累積省下</h2>
+  <div id="chart"></div>
+  <div class="lg">
+    <span><i></i>青安＋一般（左軸）</span>
+    <span><i class="b"></i>純一般房貸（左軸）</span>
+    <span><i class="c"></i>累積省下（右軸）</span>
+  </div>
+  <div class="kpis">
+    <div class="kpi o"><div class="t">前3年每月省</div><div class="v" id="k1">—</div></div>
+    <div class="kpi"><div class="t">前6年累積省</div><div class="v" id="k2">—</div></div>
+    <div class="kpi"><div class="t">30年總共省</div><div class="v" id="k3">—</div></div>
+  </div>
+  <div class="note">⚠️ 左軸為「元／月」、右軸為「元」，<b>綠線與橘藍線的交叉點沒有意義</b>。左軸為非零起點。</div>
+</div>
+
+<div class="card">
+  <h2>分段還款表</h2>
   <table id="payTable">
     <thead><tr><th>期間</th><th>青安利率</th><th>青安月付</th><th>一般月付</th><th>合計月付</th></tr></thead>
     <tbody></tbody>
   </table>
   <div class="note" id="tips"></div>
-  <div class="note">⚠️ 本表以目前利率試算，青安第4年起補貼每年遞減半碼（0.125%），第7年起以「一般房貸利率」估算。實際利率、成數以銀行核貸為準。青安與一般兩筆貸款自撥款日起同時攤還。</div>
+  <div class="note">本表以目前利率試算。青安第4年起補貼每年遞減半碼（0.125%），第7年起以「一般房貸利率」估算。青安與一般兩筆貸款自撥款日起同時攤還。實際利率、成數、核貸結果以銀行為準。</div>
+</div>
+
+<div class="foot">
+  台灣房屋 東湖特許加盟店・朱晟華　0978-029-671　LINE：95967<br>
+  智軒開發有限公司　經紀人：呂文法(100)高市字第00670號　營業員：朱晟華(113)登字第479912號
 </div>
 
 <script>
-function pmt(P, annualRate, months){
-  const r = annualRate/12/100;
-  if(P<=0) return 0;
-  if(r===0) return P/months;
-  return P*r*Math.pow(1+r,months)/(Math.pow(1+r,months)-1);
+const W=10000, fmt=n=>Math.round(n).toLocaleString("zh-TW");
+const $=id=>document.getElementById(id);
+
+function pmt(P,ar,m){const r=ar/12/100;if(P<=0||m<=0)return 0;if(r===0)return P/m;
+  const f=Math.pow(1+r,m);return P*r*f/(f-1);}
+
+// 逐年模擬：回傳每年 [月付, 年末餘額]
+function simulate(P, rateOf, years, grace){
+  let bal=P, out=[];
+  for(let y=1;y<=years;y++){
+    const r=rateOf(y);
+    let m;
+    if(y<=grace){ m = bal*r/12/100; }              // 寬限期：只繳息
+    else{
+      const remain=(years-y+1)*12;
+      m = pmt(bal, r, remain);
+      const rr=r/12/100;
+      for(let i=0;i<12;i++){ bal -= (m - bal*rr); }
+    }
+    out.push({y, r, m, bal:Math.max(bal,0)});
+  }
+  return out;
 }
-function balAfter(P, annualRate, monthsTotal, monthsPaid){
-  const r = annualRate/12/100;
-  const pay = pmt(P, annualRate, monthsTotal);
-  let b = P;
-  for(let i=0;i<monthsPaid;i++){ b -= (pay - b*r); }
-  return b;
-}
-const W = 10000;
-const fmt = n => Math.round(n).toLocaleString("zh-TW");
 
 function calc(){
-  const price = +document.getElementById("price").value || 0;
-  const ltv   = +document.getElementById("ltv").value || 0;
-  const years = +document.getElementById("years").value || 30;
-  const cap   = +document.getElementById("qaCap").value;
-  const qaR   = +document.getElementById("qaRate").value;
-  const bkR   = +document.getElementById("bankRate").value;
-  const age   = +document.getElementById("age").value || 0;
-  const n     = years*12;
+  const price=+$("price").value||0, ltv=+$("ltv").value||0, years=+$("years").value||30;
+  const grace=+$("grace").value||0, cap=+$("qaCap").value, qaR=+$("qaRate").value, bkR=+$("bankRate").value;
+  const age=+$("age").value||0, income=+$("income").value||0, areaCap=+$("area").value;
 
-  const loanW = price*ltv/100;
-  const qaW   = Math.min(loanW, cap);
-  const bkW   = Math.max(0, loanW - cap);
-  const downW = price - loanW;
+  const loanW=price*ltv/100, qaW=Math.min(loanW,cap), bkW=Math.max(0,loanW-cap), downW=price-loanW;
+  $("down").textContent=fmt(downW)+" 萬";
+  $("loan").textContent=fmt(loanW)+" 萬";
+  $("qaPart").textContent=fmt(qaW)+" 萬";
+  $("bankPart").textContent= bkW>0 ? fmt(bkW)+" 萬（"+bkR+"%）" : "無（全額在青安內）";
 
-  document.getElementById("down").textContent  = fmt(downW)+" 萬";
-  document.getElementById("loan").textContent  = fmt(loanW)+" 萬";
-  document.getElementById("qaPart").textContent  = fmt(qaW)+" 萬";
-  document.getElementById("bankPart").textContent = bkW>0 ? fmt(bkW)+" 萬（"+bkR+"%）" : "無（全額在青安內）";
-
-  // 年齡檢查（3.0：未滿50、年齡+年限≤80）
-  const aw = document.getElementById("ageWarn");
+  // ── 資格三關 ──
+  const msgs=[];
   if(age>0){
-    let msgs=[];
-    if(age>=50) msgs.push("⚠️ 申貸時已滿50歲，不符青安3.0資格");
-    else if(age+years>80) msgs.push("⚠️ 年齡"+age+"＋年限"+years+"＝"+(age+years)+"＞80，最長只能貸 "+Math.min(40,80-age)+" 年");
-    aw.style.display = msgs.length? "block":"none";
-    aw.textContent = msgs.join("；");
-  } else aw.style.display="none";
-
-  // 房價限制提示（新北/新竹2500）
-  const pw = document.getElementById("priceWarn");
-  if(price>2500){ pw.style.display="block"; pw.textContent="⚠️ 售價超過2,500萬——新北/新竹地區將不適用青安3.0（台北上限3,500萬、其他縣市2,000萬）"; }
-  else pw.style.display="none";
-
-  // 青安逐段：前3年qaR，第4~6年每年+0.125，第7年起用bkR估
-  const qaP = qaW*W;
-  const bkPay = pmt(bkW*W, bkR, n);
-  const rows = [];
-  let pay13 = pmt(qaP, qaR, n);
-  rows.push(["第1~3年", qaR.toFixed(3)+"%", pay13]);
-  let bal = balAfter(qaP, qaR, n, 36), rem = n-36, r = qaR;
-  for(let y=4;y<=6;y++){
-    r += 0.125;
-    const p = pmt(bal, r, rem);
-    rows.push(["第"+y+"年", r.toFixed(3)+"%", p]);
-    bal = balAfter(bal, r, rem, 12); rem -= 12;
+    if(age>=50) msgs.push("❌ 年齡：申貸時已滿 50 歲，不符青安 3.0");
+    else if(age+years>80) msgs.push("⚠️ 年齡 "+age+"＋年限 "+years+"＝"+(age+years)+"＞80，最長只能貸 "+Math.max(0,80-age)+" 年");
   }
-  const p7 = pmt(bal, bkR, rem);
-  rows.push(["第7年起", "估"+bkR.toFixed(2)+"%", p7]);
+  if(income>200) msgs.push("❌ 排富：年所得 "+income+" 萬 ＞ 200 萬上限，不符青安 3.0");
+  if(price>areaCap) msgs.push("❌ 房價：售價 "+price+" 萬 ＞ 該區上限 "+areaCap+" 萬，不適用青安 3.0");
+  const chk=$("chk");
+  if(msgs.length){ chk.className="warn"; chk.style.display="block"; chk.innerHTML=msgs.join("<br>"); }
+  else if(age>0&&income>0){ chk.className="warn ok"; chk.style.display="block"; chk.textContent="✅ 三關都過（年齡、年所得、房價上限）"; }
+  else{ chk.style.display="none"; }
 
-  const tb = document.querySelector("#payTable tbody");
-  tb.innerHTML = "";
-  rows.forEach((rw,i)=>{
-    const total = rw[2]+bkPay;
-    const tr = document.createElement("tr");
-    if(i===0) tr.className="hl";
-    tr.innerHTML = "<td>"+rw[0]+"</td><td>"+rw[1]+"</td><td>"+fmt(rw[2])+"</td><td>"+fmt(bkPay)+"</td><td"+(i===0?' class="big"':'')+">"+fmt(total)+"</td>";
+  // ── 模擬 ──
+  const qaRate=y=> y<=3?qaR : y===4?qaR+0.125 : y===5?qaR+0.25 : y===6?qaR+0.375 : bkR;
+  const A_qa=simulate(qaW*W, qaRate, years, grace);
+  const A_bk=simulate(bkW*W, ()=>bkR, years, grace);
+  const B   =simulate(loanW*W, ()=>bkR, years, grace);
+  const A=A_qa.map((v,i)=>({y:v.y, r:v.r, m:v.m + (A_bk[i]?A_bk[i].m:0)}));
+
+  // 累積省下
+  let s=0; const cum=A.map((a,i)=>{ s+=(B[i].m-a.m)*12; return {y:a.y, v:s}; });
+
+  $("k1").textContent = fmt(B[0].m-A[0].m)+" 元";
+  $("k2").textContent = (cum[Math.min(5,cum.length-1)].v/W).toFixed(1)+" 萬";
+  $("k3").textContent = (cum[cum.length-1].v/W).toFixed(1)+" 萬";
+
+  drawChart(A,B,cum,years,grace);
+  drawTable(A_qa,A_bk,years,grace,bkR);
+}
+
+function drawChart(A,B,cum,years,grace){
+  const W_=680,L=52,R=52,T=18,H_=200,H=T+H_+26;
+  const all=[...A.map(d=>d.m),...B.map(d=>d.m)];
+  let lo=Math.min(...all), hi=Math.max(...all);
+  const pad=(hi-lo)*0.18||1000; lo=Math.max(0,lo-pad); hi=hi+pad;
+  const cmax=Math.max(...cum.map(d=>d.v))||1;
+  const X=y=>L+(y-1)*(W_-L-R)/Math.max(1,years-1);
+  const YL=v=>T+H_-(v-lo)/(hi-lo)*H_;
+  const YR=v=>T+H_-v/cmax*H_;
+  const half=(W_-L-R)/Math.max(1,years-1)/2;
+  const steps=arr=>arr.map((d,i)=>{
+    const x1=d.y>1?X(d.y)-half:X(1), x2=d.y<years?X(d.y)+half:X(years);
+    return (i?'L':'M')+` ${x1.toFixed(1)} ${YL(d.m).toFixed(1)} L ${x2.toFixed(1)} ${YL(d.m).toFixed(1)}`;
+  }).join(' ');
+  const cpath='M '+cum.map(d=>`${X(d.y).toFixed(1)} ${YR(d.v).toFixed(1)}`).join(' L ');
+  const gl=[0,.25,.5,.75,1].map(t=>{const v=lo+(hi-lo)*t;
+    return `<line x1="${L}" y1="${YL(v).toFixed(1)}" x2="${W_-R}" y2="${YL(v).toFixed(1)}" stroke="#F0E4D4"/>
+            <text x="${L-5}" y="${(YL(v)+3).toFixed(1)}" font-size="8" fill="#988670" text-anchor="end">${Math.round(v/1000)}k</text>`;}).join('');
+  const gr=[0,.5,1].map(t=>`<text x="${W_-R+5}" y="${(YR(cmax*t)+3).toFixed(1)}" font-size="8" fill="#2E7D4B">${Math.round(cmax*t/W)}萬</text>`).join('');
+  const marks=[1,...(grace>0?[grace+1]:[]),7,years].filter((v,i,a)=>v<=years&&a.indexOf(v)===i);
+  const gx=marks.map(y=>`<text x="${X(y).toFixed(1)}" y="${T+H_+16}" font-size="8.5" fill="#988670" text-anchor="middle">${y}</text>`).join('');
+  const cliff = grace>0 ? `<line x1="${(X(grace+1)-half).toFixed(1)}" y1="${T}" x2="${(X(grace+1)-half).toFixed(1)}" y2="${T+H_}" stroke="#E8620E" stroke-width="1.4" stroke-dasharray="4 3"/>
+      <text x="${(X(grace+1)-half+4).toFixed(1)}" y="${T+10}" font-size="8.5" fill="#E8620E" font-weight="700">第${grace+1}年 寬限期結束</text>`:'';
+  document.getElementById("chart").innerHTML=
+   `<svg viewBox="0 0 ${W_} ${H}" xmlns="http://www.w3.org/2000/svg">
+      ${gl}${gr}${cliff}
+      <line x1="${L}" y1="${T}" x2="${L}" y2="${T+H_}" stroke="#E8620E"/>
+      <line x1="${W_-R}" y1="${T}" x2="${W_-R}" y2="${T+H_}" stroke="#2E9E5B"/>
+      <line x1="${L}" y1="${T+H_}" x2="${W_-R}" y2="${T+H_}" stroke="#C9BFAE"/>
+      <path d="${cpath} L ${X(years).toFixed(1)} ${YR(0).toFixed(1)} L ${X(1).toFixed(1)} ${YR(0).toFixed(1)} Z" fill="#2E9E5B" opacity=".10"/>
+      <path d="${cpath}" fill="none" stroke="#2E9E5B" stroke-width="2.4"/>
+      <path d="${steps(B)}" fill="none" stroke="#3C7FB1" stroke-width="2" stroke-dasharray="6 3"/>
+      <path d="${steps(A)}" fill="none" stroke="#E8620E" stroke-width="2.6"/>
+      ${gx}
+      <text x="${L-5}" y="${T-6}" font-size="8" fill="#C65808" text-anchor="end">元/月</text>
+      <text x="${W_-R+5}" y="${T-6}" font-size="8" fill="#2E7D4B">累積省</text>
+    </svg>`;
+}
+
+function drawTable(qa,bk,years,grace,bkR){
+  const rows=[];
+  const seg=[[1,Math.min(3,years),"第1~3年"]];
+  for(let y=4;y<=6&&y<=years;y++) seg.push([y,y,"第"+y+"年"]);
+  if(years>=7) seg.push([7,years,"第7年起"]);
+  const tb=document.querySelector("#payTable tbody"); tb.innerHTML="";
+  seg.forEach((s,i)=>{
+    const idx=s[0]-1; if(!qa[idx])return;
+    const q=qa[idx].m, b=bk[idx]?bk[idx].m:0, tot=q+b;
+    const isCliff = grace>0 && s[0]===grace+1;
+    const tr=document.createElement("tr");
+    tr.className = isCliff?"cliffrow":(i===0?"hl":"");
+    tr.innerHTML=`<td>${s[2]}${isCliff?" 🔴":""}</td><td>${qa[idx].r.toFixed(3)}%</td>
+      <td>${fmt(q)}</td><td>${fmt(b)}</td><td class="${i===0?'big':''}">${fmt(tot)}</td>`;
     tb.appendChild(tr);
   });
-
-  const diff = (rows[4][2]+bkPay)-(rows[0][2]+bkPay);
-  document.getElementById("tips").textContent =
-    "💡 前3年月付 "+fmt(rows[0][2]+bkPay)+" 元；第7年起約 "+fmt(rows[4][2]+bkPay)+" 元（多 "+fmt(diff)+" 元）。總價每降100萬，月付約省 "+fmt(pmt(ltv/100*100*W, bkR, n))+" 元。";
+  if(grace>0 && grace+1<=years){
+    const before=qa[grace-1].m+(bk[grace-1]?bk[grace-1].m:0);
+    const after =qa[grace].m+(bk[grace]?bk[grace].m:0);
+    $("tips").innerHTML=`🔴 <b>寬限期第 ${grace} 年結束後，月付從 ${fmt(before)} 跳到 ${fmt(after)}，增加 ${fmt(after-before)} 元（${Math.round((after/before-1)*100)}%）。</b>`;
+  } else {
+    $("tips").textContent="💡 未使用寬限期，月付從第一個月起就含本金，之後只受利率變動影響。";
+  }
 }
 document.querySelectorAll("input,select").forEach(el=>el.addEventListener("input",calc));
 calc();
